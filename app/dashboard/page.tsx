@@ -1,20 +1,38 @@
-import Link from 'next/link';
-export default function Page() {
+import { Card } from '@/app/ui/dashboard/cards';
+import RevenueChart from '@/app/ui/dashboard/revenue-chart';
+import LatestInvoices from '../ui/dashboard/latest-invoices';
+import { fetchRevenue } from '../lib/data';
+import { fetchLatestInvoices } from '../lib/data';
+import { fetchCardData } from '../lib/data';
+import { lusitana } from '../ui/fonts';
+export default async function Page() {
+  const revenue = await fetchRevenue();
+  const latestInvoices = await fetchLatestInvoices();
+  const {
+    totalPaidInvoices,
+    totalPendingInvoices,
+    numberOfInvoices,
+    numberOfCustomers,
+  } = await fetchCardData();
   return (
-    <>
-      <h1>Dash board Page</h1>
-      <div className="flex gap-3">
-        <Link
-          href="./customers"
-          className="bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold px-5 py-2.5">
-          Customers
-        </Link>
-        <Link
-          href="./invoices"
-          className="bg-gray-200 hover:border-b-4 hover:border-gray-500 px-5 py-2.5">
-          Invoices
-        </Link>
+    <main>
+      <h1 className={`${lusitana.className} mb-4 text-xl md:text-2xl`}>
+        Dashboard
+      </h1>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 overflow-y-auto">
+        <Card title="Collected" value={totalPaidInvoices} type="collected" />
+        <Card title="pending" value={totalPendingInvoices} type="pending" />
+        <Card title="Total Invoices" value={numberOfInvoices} type="invoices" />
+        <Card
+          title="Total Customers"
+          value={numberOfCustomers}
+          type="customers"
+        />
       </div>
-    </>
+      <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-4 lg:grid-cols-8">
+        {<RevenueChart revenue={revenue} />}
+        <LatestInvoices latestInvoices={latestInvoices} />
+      </div>
+    </main>
   );
 }
