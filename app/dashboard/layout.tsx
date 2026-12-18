@@ -1,6 +1,13 @@
 import SideNav from '@/app/ui/dashboard/sidenav';
+import { requireSession } from '@/lib/session';
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default async function Layout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  await requireSession();
+
   return (
     <div className="flex h-screen flex-col md:flex-row md:overflow-hidden">
       <div className="w-full flex-none md:w-64">
