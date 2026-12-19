@@ -1,6 +1,8 @@
 import '@/app/ui/global.css';
 import { inter } from '@/app/ui/fonts';
 
+import { cn } from '@/lib/utils';
+
 export default function RootLayout({
   children,
 }: {
